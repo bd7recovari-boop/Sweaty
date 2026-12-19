@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout — SWEATY</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement-bar">SWEATY STUDIO / CHECKOUT</div>
+    <header class="site-header">
+      <a class="brand-mark" href="index.html" aria-label="SWEATY home">
+        <img
+          src="assets/images/SWEATY%20Angular%20Athletic%20Logo.png"
+          alt="SWEATY"
+        />
+      </a>
+      <nav class="main-nav"><a href="store.html">Back to store</a></nav>
+      <div class="header-actions"><a href="cart.html">← Your bag</a></div>
+    </header>
+    <main class="page-shell">
+      <div class="page-intro">
+        <p class="eyebrow">ALMOST YOURS</p>
+        <h1>CHECKOUT<span class="lime-dot">.</span></h1>
+        <p>
+          This is a front-end checkout demonstration. No payment will be taken.
+        </p>
+      </div>
+      <form class="checkout-form" id="checkout-form">
+        <div>
+          <h2>DELIVERY DETAILS</h2>
+          <label
+            >Full name<input required name="name" autocomplete="name" /></label
+          ><label
+            >Email address<input
+              required
+              type="email"
+              name="email"
+              autocomplete="email" /></label
+          ><label
+            >Address<input
+              required
+              name="address"
+              autocomplete="street-address"
+          /></label>
+          <div class="form-row">
+            <label
+              >City<input
+                required
+                name="city"
+                autocomplete="address-level2" /></label
+            ><label
+              >Country<input
+                required
+                name="country"
+                autocomplete="country-name"
+            /></label>
+          </div>
+          <label
+            >Postal code<input
+              name="postal"
+              autocomplete="postal-code" /></label
+          ><button class="button button-dark" type="submit">
+            PLACE DEMO ORDER ↗
+          </button>
+        </div>
+        <aside class="checkout-summary">
+          <h2>ORDER SUMMARY</h2>
+          <div id="checkout-summary"></div>
+          <p class="muted small">
+            Payment integration and secure order processing must be connected
+            before accepting real orders.
+          </p>
+        </aside>
+      </form>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-bottom">
+        <span>© 2026 SWEATY STUDIO.</span
+        ><span>SECURE CHECKOUT COMING SOON</span>
+      </div>
+    </footer>
+  </body>
+</html>

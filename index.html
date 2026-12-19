@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SWEATY — Unisex streetwear. Wear Your Energy."
+    />
+    <title>SWEATY — Wear Your Energy</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/products.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand-mark" href="index.html" aria-label="SWEATY home">
+        <img
+          src="assets/images/SWEATY%20Angular%20Athletic%20Logo.png"
+          alt="SWEATY"
+        />
+      </a>
+      <button
+        class="menu-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <nav class="main-nav">
+        <a class="active" href="index.html">Home</a>
+        <a href="store.html">Store</a>
+        <a href="collections.html">Collections</a>
+        <a href="about.html">About</a>
+        <a href="wishlist.html">Wishlist</a>
+      </nav>
+      <div class="header-actions">
+        <button
+          class="header-icon search-toggle"
+          type="button"
+          aria-label="Search"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+            <path d="M15.5 15.5 21 21"></path>
+          </svg>
+        </button>
+        <a class="header-icon" href="account.html" aria-label="Account">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7" r="4"></circle>
+            <path d="M4.5 21c.7-4.5 3.2-7 7.5-7s6.8 2.5 7.5 7"></path>
+          </svg>
+        </a>
+        <a
+          class="header-icon cart-icon"
+          href="cart.html"
+          aria-label="Shopping bag"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 8h16l-1 13H5L4 8Z"></path>
+            <path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9"></path>
+          </svg>
+          <span class="count" id="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="hero-visual" aria-hidden="true">
+          <img src="assets/images/sweaty-hoodie-duo.png" alt="" />
+        </div>
+        <div class="hero-copy reveal">
+          <p class="eyebrow">// NEW COLLECTION</p>
+          <h1>WEAR<br />YOUR <span>ENERGY.</span></h1>
+          <p class="hero-description">
+            Streetwear for dreamers,<br />creators and go-getters.
+          </p>
+          <a class="button button-dark" href="store.html"
+            >EXPLORE STORE <span>→</span></a
+          >
+          <p class="hero-index">SCROLL DOWN</p>
+        </div>
+      </section>
+
+      <div class="ticker" aria-label="SWEATY brand message">
+        <div class="ticker-track">
+          MOVE DIFFERENT ✳ WEAR YOUR ENERGY ✳ NO UNIFORM REQUIRED ✳ MOVE
+          DIFFERENT ✳ WEAR YOUR ENERGY ✳ NO UNIFORM REQUIRED ✳
+        </div>
+      </div>
+
+      <section class="section product-section" id="new-arrivals">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">THE LATEST ROTATION</p>
+            <h2>NEW ARRIVALS<span class="lime-dot">.</span></h2>
+          </div>
+          <a class="text-link" href="store.html">VIEW ALL PRODUCTS ↗</a>
+        </div>
+        <div class="product-grid" id="home-products"></div>
+      </section>
+
+      <section class="campaign-banner reveal">
+        <img
+          src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=90"
+          alt="Streetwear fashion campaign"
+        />
+        <div class="campaign-overlay">
+          <p class="eyebrow">DROP 001 / THE DAILY UNIFORM</p>
+          <h2>OWN<br />YOUR<br />SPACE.</h2>
+          <a class="button button-light" href="collections.html"
+            >DISCOVER THE DROP ↗</a
+          >
+        </div>
+      </section>
+
+      <section class="section category-section">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">FIND YOUR FORM</p>
+            <h2>THE ROTATION<span class="lime-dot">.</span></h2>
+          </div>
+          <p class="muted">
+            Pieces that move with you.<br />Made to be worn your way.
+          </p>
+        </div>
+        <div class="category-grid">
+          <a class="category-card reveal" href="store.html?category=Tees"
+            ><img
+              src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+              alt="T-shirts"
+            /><span>01 / TEES</span><b>SHOP TEES ↗</b></a
+          >
+          <a class="category-card reveal" href="store.html?category=Hoodies"
+            ><img
+              src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85"
+              alt="Hoodies"
+            /><span>02 / LAYERS</span><b>SHOP HOODIES ↗</b></a
+          >
+          <a class="category-card reveal" href="store.html?category=Bottoms"
+            ><img
+              src="https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=900&q=85"
+              alt="Streetwear bottoms"
+            /><span>03 / BOTTOMS</span><b>SHOP BOTTOMS ↗</b></a
+          >
+        </div>
+      </section>
+
+      <section class="manifesto-section reveal">
+        <p class="eyebrow">A SWEATY STATE OF MIND</p>
+        <h2>MORE THAN CLOTHES.<br /><span>A WAY TO SHOW UP.</span></h2>
+        <a class="text-link" href="about.html">GET TO KNOW US ↗</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div>
+          <a class="brand-mark footer-brand" href="index.html" aria-label="SWEATY home">
+            <img
+              src="assets/images/SWEATY%20Angular%20Athletic%20Logo.png"
+              alt="SWEATY"
+            />
+          </a>
+          <p>Wear your energy.<br />Move in your own direction.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <b>EXPLORE</b><a href="store.html">Store</a
+            ><a href="collections.html">Collections</a
+            ><a href="about.html">Our story</a>
+          </div>
+          <div>
+            <b>HELP</b><a href="contact.html">Contact</a
+            ><a href="delivery.html">Shipping & returns</a
+            ><a href="faq.html">FAQs</a>
+          </div>
+          <div>
+            <b>FOLLOW</b><a href="#">Instagram ↗</a><a href="#">TikTok ↗</a
+            ><a href="#">Pinterest ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SWEATY STUDIO. ALL RIGHTS RESERVED.</span
+        ><span>INDEPENDENT BY DESIGN.</span
+        ><a href="store.html">SHOP THE DROP ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>

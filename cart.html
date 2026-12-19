@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Bag — SWEATY</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/products.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement-bar">
+      WORLDWIDE SHIPPING AVAILABLE — NEW DROP ONLINE NOW
+    </div>
+    <header class="site-header">
+      <a class="brand-mark" href="index.html" aria-label="SWEATY home">
+        <img
+          src="assets/images/SWEATY%20Angular%20Athletic%20Logo.png"
+          alt="SWEATY"
+        />
+      </a
+      ><button
+        class="menu-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <nav class="main-nav">
+        <a href="index.html">Home</a><a href="store.html">Store</a
+        ><a href="collections.html">Collections</a
+        ><a href="about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a href="account.html">Account</a><a href="wishlist.html">Wishlist</a
+        ><a class="active" href="cart.html"
+          >Bag <span class="count" id="cart-count">0</span></a
+        >
+      </div>
+    </header>
+    <main class="page-shell">
+      <div class="page-intro">
+        <p class="eyebrow">YOUR SELECTED PIECES</p>
+        <h1>YOUR BAG<span class="lime-dot">.</span></h1>
+      </div>
+      <div id="cart-content" class="cart-layout"></div>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-bottom">
+        <span>© 2026 SWEATY STUDIO.</span
+        ><a href="store.html">CONTINUE SHOPPING ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>
