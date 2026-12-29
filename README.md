@@ -22,6 +22,17 @@ A multi-page, vanilla HTML/CSS/JavaScript streetwear e-commerce frontend prototy
 3. Right-click `index.html` and choose **Open with Live Server**.
 4. Use the navigation to explore the pages.
 
+## Deploy to Vercel
+
+This is a static site and does not need a build step.
+
+1. Import the repository in [Vercel](https://vercel.com/new).
+2. Set the framework preset to **Other** and leave the root directory as `./`.
+3. Leave the build command empty and set the output directory to `.`.
+4. Deploy. Vercel will serve `index.html` at the site root and the other `.html` pages directly.
+
+Alternatively, install the Vercel CLI, run `vercel` from this folder to link the project, then run `vercel --prod` to publish production.
+
 ## Edit products
 
 Open `js/products.js`. Each product has an ID, name, category, demo price, colour, description and image path. The catalogue uses a mix of local images in `assets/images/` and Unsplash placeholders. Replace any demo images with approved, licensed product photography before launch.

@@ -1,5 +1,6 @@
 /* Shared interactions used across SWEATY pages. */
 document.addEventListener("DOMContentLoaded", () => {
+  setupPopupSystem();
   setupMobileMenu();
   setupScrollReveals();
   renderHomeProducts();
@@ -8,6 +9,74 @@ document.addEventListener("DOMContentLoaded", () => {
   renderWishlist();
   updateHeaderCounts();
 });
+
+function setupPopupSystem() {
+  if (document.getElementById("sweaty-toast-stack")) return;
+
+  const toastStack = document.createElement("div");
+  toastStack.id = "sweaty-toast-stack";
+  toastStack.className = "sweaty-toast-stack";
+  toastStack.setAttribute("aria-live", "polite");
+  toastStack.setAttribute("aria-atomic", "true");
+  document.body.appendChild(toastStack);
+
+  const dialog = document.createElement("dialog");
+  dialog.id = "sweaty-popup";
+  dialog.className = "sweaty-popup";
+  dialog.setAttribute("aria-labelledby", "sweaty-popup-title");
+  dialog.innerHTML = `
+    <div class="sweaty-popup-icon" aria-hidden="true">✓</div>
+    <div class="sweaty-popup-copy">
+      <p class="eyebrow">SWEATY STUDIO</p>
+      <h2 id="sweaty-popup-title"></h2>
+      <p id="sweaty-popup-message"></p>
+    </div>
+    <button class="sweaty-popup-close" type="button" aria-label="Close popup">×</button>
+  `;
+  document.body.appendChild(dialog);
+
+  const closeButton = dialog.querySelector(".sweaty-popup-close");
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  window.showToast = function showToast(message, actionLabel, actionHref) {
+    const toast = document.createElement("div");
+    toast.className = "sweaty-toast";
+    toast.innerHTML = `
+      <span class="sweaty-toast-mark" aria-hidden="true">✓</span>
+      <span class="sweaty-toast-message"></span>
+    `;
+    toast.querySelector(".sweaty-toast-message").textContent = message;
+
+    if (actionLabel && actionHref) {
+      const action = document.createElement("a");
+      action.className = "sweaty-toast-action";
+      action.href = actionHref;
+      action.textContent = actionLabel;
+      toast.appendChild(action);
+    }
+
+    toastStack.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add("visible"));
+
+    window.setTimeout(() => {
+      toast.classList.remove("visible");
+      window.setTimeout(() => toast.remove(), 220);
+    }, 3800);
+  };
+
+  window.showPopup = function showPopup(title, message) {
+    dialog.querySelector("#sweaty-popup-title").textContent = title;
+    dialog.querySelector("#sweaty-popup-message").textContent = message;
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+  };
+}
 
 function setupMobileMenu() {
   const toggle = document.querySelector(".menu-toggle");

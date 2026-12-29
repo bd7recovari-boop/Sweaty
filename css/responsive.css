@@ -36,6 +36,33 @@
   }
 }
 @media (max-width: 760px) {
+  .sweaty-toast-stack {
+    right: 16px;
+    bottom: 16px;
+  }
+  .sweaty-toast {
+    grid-template-columns: 34px minmax(0, 1fr);
+    min-height: 64px;
+  }
+  .sweaty-toast-mark {
+    width: 34px;
+    height: 34px;
+  }
+  .sweaty-toast-action {
+    grid-column: 2;
+    padding: 0;
+  }
+  .sweaty-popup {
+    grid-template-columns: 48px minmax(0, 1fr);
+    padding: 26px 58px 26px 24px;
+  }
+  .sweaty-popup-icon {
+    width: 48px;
+    height: 48px;
+  }
+  .sweaty-popup-copy h2 {
+    font-size: 23px;
+  }
   .announcement-bar {
     font-size: 7px;
     letter-spacing: 1px;

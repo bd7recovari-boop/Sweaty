@@ -60,6 +60,114 @@ img {
   max-width: 100%;
 }
 
+.sweaty-toast-stack {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(390px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.sweaty-toast {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 11px 14px;
+  border: 1px solid rgba(23, 21, 29, 0.12);
+  border-radius: 18px 18px 7px 18px;
+  background: rgba(255, 253, 248, 0.96);
+  box-shadow: 0 18px 50px rgba(23, 21, 29, 0.18);
+  backdrop-filter: blur(14px);
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: auto;
+}
+.sweaty-toast.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.sweaty-toast-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  font-size: 15px;
+}
+.sweaty-toast-action {
+  padding: 8px 0 8px 8px;
+  color: var(--violet);
+  font-size: 9px;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+.sweaty-popup {
+  width: min(520px, calc(100vw - 32px));
+  margin: auto;
+  padding: 34px 74px 34px 34px;
+  border: 0;
+  border-radius: 28px 28px 10px 28px;
+  background: var(--white);
+  color: var(--black);
+  box-shadow: 0 24px 80px rgba(23, 21, 29, 0.28);
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 18px;
+  position: relative;
+}
+.sweaty-popup[open] {
+  display: grid;
+  animation: popup-in 0.22s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.sweaty-popup::backdrop {
+  background: rgba(23, 21, 29, 0.48);
+  backdrop-filter: blur(8px);
+}
+.sweaty-popup-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  font-size: 24px;
+  font-weight: 700;
+}
+.sweaty-popup-copy h2 {
+  margin: 7px 0 10px;
+  font: 700 28px/1.05 var(--font-display);
+  letter-spacing: -1.2px;
+}
+.sweaty-popup-copy > p:last-child {
+  color: var(--grey);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.sweaty-popup-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--light-grey);
+  font-size: 20px;
+  line-height: 1;
+}
+@keyframes popup-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 .announcement-bar {
   min-height: 28px;
   display: flex;

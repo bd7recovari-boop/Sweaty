@@ -59,7 +59,9 @@ function addToCart(productId, size) {
   }
 
   saveCart(cart);
-  alert(`${product.name} added to your demo bag.`);
+  if (typeof window.showToast === "function") {
+    window.showToast(`${product.name} added to your bag`, "VIEW BAG", "cart.html");
+  }
 }
 
 function toggleWishlist(productId) {
@@ -81,6 +83,16 @@ function toggleWishlist(productId) {
   if (typeof renderHomeProducts === "function") renderHomeProducts();
   if (typeof setupStorePage === "function") setupStorePage();
   if (typeof renderWishlist === "function") renderWishlist();
+
+  const product = window.SWEATY_PRODUCTS?.find((item) => item.id === productId);
+  if (product && typeof window.showToast === "function") {
+    const isSaved = wishlist.includes(productId);
+    window.showToast(
+      isSaved ? `${product.name} saved to your wishlist` : `${product.name} removed from your wishlist`,
+      "VIEW WISHLIST",
+      "wishlist.html",
+    );
+  }
 }
 
 function removeFromCart(productId) {
@@ -184,12 +196,17 @@ function setupDemoCheckout() {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!readCart().length) {
-      alert("Your bag is empty. Add a product before checkout.");
+      if (typeof window.showPopup === "function") {
+        window.showPopup("Your bag is empty", "Add a product before starting checkout.");
+      }
       return;
     }
 
-    alert(
-      "This is a front-end demo. No order was placed and no payment was taken.",
-    );
+    if (typeof window.showPopup === "function") {
+      window.showPopup(
+        "Demo order complete",
+        "No real order was placed and no payment was taken.",
+      );
+    }
   });
 }
